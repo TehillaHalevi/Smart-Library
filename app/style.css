@@ -1,0 +1,183 @@
+/* ===================================================================
+   Smart Library - עיצוב האפליקציה
+   פלטה: ירוק-טורקיז כהה, טורקיז, כתום וקרם
+   =================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Heebo:wght@400;500;700;800;900&display=swap');
+
+:root {
+    --deep: #0B3D3B;
+    --deep2: #0F5552;
+    --teal: #1FA39F;
+    --mint: #A7D8D2;
+    --orange: #D9480F;
+    --orange-lt: #FF7A2F;
+    --cream: #EFEBE5;
+    --paper: #FBF8F3;
+    --ink: #0B2B2A;
+    --muted: #5B6B6A;
+    --line: #E4DED5;
+    --shadow: 0 2px 4px rgba(11, 61, 59, 0.06), 0 12px 32px rgba(11, 61, 59, 0.12);
+    --shadow-hover: 0 4px 8px rgba(11, 61, 59, 0.08), 0 20px 44px rgba(11, 61, 59, 0.20);
+}
+
+/* ---------- בסיס: גופן, רקע, יישור לעברית ---------- */
+html, body, .stApp, .stApp p, .stApp label, .stApp button, .stApp input,
+.stApp textarea, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp li,
+[data-baseweb="select"], [data-baseweb="tab"] {
+    font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
+}
+/* תוכן שנכתב ב-st.markdown: Streamlit קובע לו גופן בלי אותיות עבריות, ולכן מכריחים את Heebo
+   (גיבוי: Segoe UI ו-Arial, שמכילים עברית בעובי יציב) */
+[data-testid="stMarkdownContainer"],
+[data-testid="stMarkdownContainer"] * {
+    font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
+}
+.stApp { background: var(--cream); direction: rtl; text-align: right; color: var(--ink); }
+.block-container { max-width: 1200px; padding-top: 1.5rem; animation: fadeUp 0.5s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.js-plotly-plot, [data-testid="stDataFrame"] { direction: ltr; }
+footer, #MainMenu, [data-testid="stAppDeployButton"], [data-testid="stDecoration"],
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],
+[data-testid="stTopNavLinkContainer"], [data-testid="stHeader"], [data-testid="stToolbar"] { display: none; }
+h1, h2, h3, h4 { color: var(--ink); font-weight: 800; }
+h4 { margin-top: 0; font-size: 22px; }
+
+/* הערות: הגופן FtPilKahol (מוטמע מ-app/fonts), ואם חסר, כתב יד Gveret Levin */
+.stApp [data-testid="stCaptionContainer"],
+.stApp [data-testid="stCaptionContainer"] p,
+.stApp [data-testid="stCaptionContainer"] * {
+    font-family: 'FtPilKahol', 'Gveret Levin', 'Heebo', cursive; font-size: 22px; color: var(--deep2);
+}
+/* בכרטיס התוצאה (מד, ממוצע ושמות המודלים) טקסט רגיל, כי הוא כולל אנגלית ומספרים */
+.stApp .st-key-card_gauge [data-testid="stCaptionContainer"],
+.stApp .st-key-card_gauge [data-testid="stCaptionContainer"] p,
+.stApp .st-key-card_gauge [data-testid="stCaptionContainer"] * {
+    font-family: 'Heebo', 'Segoe UI', Arial, sans-serif; font-size: 15px; color: var(--muted);
+}
+
+/* ---------- רצועת ניווט עליונה ---------- */
+.st-key-topbar {
+    background: #FFFFFF; border-radius: 999px; padding: 8px 18px; margin-bottom: 24px;
+    box-shadow: var(--shadow);
+}
+.brand { display: flex; align-items: center; height: 100%; transform: translateY(-5px); }
+.brand-name { font-size: 26px; font-weight: 900; color: var(--teal); letter-spacing: 0.02em; line-height: 1; }
+.brand-name span { color: var(--orange); }
+.st-key-topbar { padding: 12px 28px; }
+.st-key-topbar [data-testid="stMarkdownContainer"] p { margin: 0; }
+.st-key-topbar [data-testid="stButtonGroup"] { justify-content: center; gap: 28px; }
+.st-key-topbar [data-testid="stButtonGroup"] button { margin: 0 6px; }
+/* בלי הילה כתומה סביב כפתור במיקוד: רק צל רגיל */
+.st-key-topbar button:focus, .st-key-topbar button:focus-visible, .st-key-topbar button:active {
+    outline: none !important; box-shadow: 0 4px 10px rgba(11, 61, 59, 0.22) !important;
+}
+.st-key-topbar [data-testid="stButtonGroup"] button {
+    border-radius: 999px; padding: 10px 32px; min-height: 44px; font-weight: 700; font-size: 16px;
+    border: 1px solid var(--line); background: #F6F3EE; color: var(--ink); transition: all 0.2s ease;
+}
+.st-key-topbar [data-testid="stButtonGroup"] button:hover {
+    border-color: var(--orange); color: var(--orange); transform: translateY(-1px);
+}
+/* הכפתור הפעיל: כמה שמות אפשריים של הרכיב, כדי שלפחות אחד יתפוס */
+.st-key-topbar [data-testid="stBaseButton-segmented_controlActive"],
+.st-key-topbar button[kind="segmented_controlActive"],
+.st-key-topbar button[aria-checked="true"],
+.st-key-topbar button[aria-pressed="true"] {
+    background: linear-gradient(135deg, #D9480F, #EA5A12) !important;
+    color: #FFFFFF !important; border-color: transparent !important;
+    box-shadow: 0 4px 10px rgba(11, 61, 59, 0.22) !important;
+}
+.st-key-topbar [data-testid="stBaseButton-segmented_controlActive"] *,
+.st-key-topbar button[kind="segmented_controlActive"] *,
+.st-key-topbar button[aria-checked="true"] *,
+.st-key-topbar button[aria-pressed="true"] * { color: #FFFFFF !important; }
+
+/* ---------- כרטיסים (container עם key שמתחיל ב-card_) ---------- */
+[class*="st-key-card_"] {
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: var(--shadow); padding: 12px 16px; transition: box-shadow 0.25s ease;
+}
+[class*="st-key-card_"]:hover { box-shadow: var(--shadow-hover); }
+
+/* ---------- כותרת עמוד ---------- */
+.hero {
+    position: relative; overflow: hidden; direction: rtl; text-align: right;
+    border-radius: 28px; padding: 44px 48px; margin-bottom: 26px; color: var(--paper);
+    background: linear-gradient(135deg, #0B3D3B 0%, #0F5552 100%); box-shadow: var(--shadow);
+}
+.hero div { direction: rtl; text-align: right; }
+.hero-kicker {
+    display: flex; align-items: center; gap: 14px; letter-spacing: 0.34em; font-size: 13px;
+    font-weight: 500; color: var(--orange-lt); margin-bottom: 12px;
+}
+.hero-line { display: inline-block; width: 56px; height: 1px; background: var(--orange-lt); }
+.hero-title { font-size: 58px; font-weight: 900; line-height: 1.05; color: var(--paper); margin-bottom: 16px; }
+.hero-title-2 { color: var(--mint); }
+.hero-sub { font-size: 18px; line-height: 1.75; font-weight: 400; color: rgba(251, 248, 243, 0.86); max-width: 560px; }
+.chip {
+    display: inline-block; background: rgba(255, 255, 255, 0.14); border-radius: 999px;
+    padding: 5px 16px; margin: 18px 0 0 8px; font-size: 14px; font-weight: 500;
+}
+
+/* ---------- כותרת מקטע ---------- */
+.section-title {
+    font-size: 26px; font-weight: 900; color: var(--ink); margin: 30px 0 14px 0;
+}
+
+/* ---------- כרטיס נתון (KPI) ---------- */
+.kpi {
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px;
+    box-shadow: var(--shadow); margin-bottom: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.kpi-icon {
+    width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; margin-bottom: 12px;
+}
+.kpi-label { color: var(--muted); font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+.kpi-value { color: var(--ink); font-size: 40px; font-weight: 900; line-height: 1.15; }
+.kpi-sub { color: var(--muted); font-size: 13px; }
+
+/* ---------- גרף עמודות מותאם (גרדיאנט אמיתי) ---------- */
+.hbars { display: flex; flex-direction: column; gap: 12px; padding: 8px 4px 12px; }
+.hbar-row { display: flex; align-items: center; gap: 14px; direction: rtl; }
+.hbar-label { width: 118px; flex: none; font-weight: 700; font-size: 14px; color: var(--ink); direction: ltr; text-align: right; }
+.hbar-track { flex: 1; height: 28px; background: #F1EDE6; border-radius: 999px; overflow: hidden; }
+.hbar-fill {
+    height: 100%; border-radius: 999px; display: flex; align-items: center;
+    padding: 0 14px; color: #FFFFFF; font-weight: 800; font-size: 13px;
+    box-shadow: 0 3px 8px rgba(11, 61, 59, 0.25); transition: width 0.6s ease;
+}
+
+/* ---------- דונאט מותאם (גרדיאנט אמיתי) ---------- */
+.donut-wrap { display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap; padding: 14px 0 18px; }
+.donut { position: relative; width: 230px; height: 230px; border-radius: 50%; box-shadow: 0 8px 22px rgba(11, 61, 59, 0.20); }
+.donut::after {
+    content: ""; position: absolute; inset: 38px; background: #FFFFFF; border-radius: 50%;
+    box-shadow: inset 0 2px 8px rgba(11, 61, 59, 0.14);
+}
+.donut-center {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; z-index: 2; direction: rtl;
+}
+.donut-total { font-size: 36px; font-weight: 900; color: var(--ink); line-height: 1; }
+.donut-cap { font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-direction: column; gap: 14px; }
+.legend-row { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); }
+.legend-dot { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 2px 5px rgba(11, 61, 59, 0.25); }
+.legend-val { color: var(--muted); font-weight: 500; font-size: 13px; }
+
+/* ---------- כרטיס תוצאה ---------- */
+.res-card { border-radius: 24px; padding: 28px 32px; color: #FFFFFF; margin-bottom: 16px; box-shadow: var(--shadow); }
+.res-label { font-size: 15px; opacity: 0.92; letter-spacing: 0.04em; }
+.res-value { font-size: 80px; font-weight: 900; line-height: 1.05; }
+.res-badge {
+    display: inline-block; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.55);
+    padding: 6px 22px; border-radius: 999px; font-weight: 800; font-size: 17px; margin-top: 8px;
+}
+
+/* ---------- לשוניות ---------- */
+.stTabs [data-baseweb="tab-list"] { gap: 10px; }
+.stTabs [data-baseweb="tab"] { font-weight: 700; font-size: 16px; }
